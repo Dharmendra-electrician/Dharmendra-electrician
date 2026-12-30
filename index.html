@@ -45,13 +45,18 @@ footer{background:#0b2a6f;color:#dbe4ff;padding:36px 0 100px}
 footer a{color:var(--amber);font-weight:700}
 .float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:11;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px #0006}
 .grid label{display:block;cursor:pointer;font-weight:700}.grid svg{display:block;width:100%;background:#fff3cc;border-radius:8px;margin-bottom:10px}.grid input{width:20px;height:20px;padding:0;vertical-align:-4px;accent-color:#127a3d}.t{font-size:1rem!important;margin:0!important}.grid li:has(:checked){outline:3px solid #127a3d}
+.ai{border:3px solid transparent;border-radius:18px;padding:20px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#14d3e6,#a21df0,#ff7a1a) border-box}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:600 .9rem Figtree,sans-serif;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:9px 12px;cursor:pointer;justify-self:start}
+.chip[aria-pressed="true"]{background:#0b2a6f;color:#fff;border-color:var(--amber)}
+#stars{display:flex;gap:8px}#stars button{width:48px;height:48px;border:0;border-radius:10px;background:#c9ced8;color:#fff;font-size:1.8rem;cursor:pointer}#stars button.on{background:#ff6a00}
 </style>
 </head>
 <body>
 <header><div class="w">
 <b>⚡ Dharmendra Electrician</b>
 <a class="btn" href="tel:+916263945928">Call Now</a>
-<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#book">Book a Service</a><a href="#rate">Rating</a><a href="#contact">Contact</a></nav>
+<nav><a href="#home">Home</a><a href="#services">Services</a><a href="#book">Book a Service</a><a href="#ask">Ask</a><a href="#rate">Review</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <div class="hero" id="home"><div class="w">
@@ -59,6 +64,12 @@ footer a{color:var(--amber);font-weight:700}
 <p>Wiring, repairs and installations for your home or shop. Call, message or book a visit, no registration needed.</p>
 <div class="row"><a class="btn" href="tel:+916263945928">Call Now (62639 45928)</a><a class="btn wa" href="https://wa.me/916263945928" target="_blank" rel="noopener">WhatsApp Us</a></div>
 </div></div>
+
+<section id="ask"><div class="w"><div class="ai">
+<h2>Ask anything about us</h2>
+<form id="af" style="grid-template-columns:1fr auto;max-width:none"><input id="aq" aria-label="Your question" placeholder="Ask anything…" required><button class="btn">Ask</button></form>
+<div class="chips" id="sug"><button type="button" class="chip">What services do you offer?</button><button type="button" class="chip">What are your timings?</button><button type="button" class="chip">What are the charges?</button></div>
+<p id="ans" role="status"></p></div></div></section>
 
 <section id="services"><div class="w"><h2>Our services</h2><p style="margin:-10px 0 18px">Tick your problem, then send it to us on WhatsApp.</p>
 <ul class="grid">
@@ -68,7 +79,7 @@ footer a{color:var(--amber);font-weight:700}
 <li><label><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#0b2a6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="6" width="60" height="50" rx="4"/><path d="M45 18v24M60 18v24M75 18v24M41 24h8M56 36h8M71 24h8"/></g></svg><span class="t"><input type="checkbox" class="pick" value="MCB, Distribution Board &amp; Earthing"> MCB, Distribution Board &amp; Earthing</span><small>Protection against overload and shock.</small></label></li>
 <li><label><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#0b2a6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="25" y="18" width="70" height="38" rx="4"/><path d="M38 18v-8h10v8M72 18v-8h10v8M36 36h14M70 36h14M77 29v14"/></g></svg><span class="t"><input type="checkbox" class="pick" value="Inverter &amp; Stabilizer Installation"> Inverter &amp; Stabilizer Installation</span><small>Setup with battery connections.</small></label></li>
 <li><label><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#0b2a6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="8" width="90" height="28" rx="6"/><path d="M25 27h70M35 45q-5 6 0 12M60 45q-5 6 0 12M85 45q-5 6 0 12"/></g></svg><span class="t"><input type="checkbox" class="pick" value="AC, Geyser &amp; Appliance Point Setup"> AC, Geyser &amp; Appliance Point Setup</span><small>Power points for heavy appliances.</small></label></li>
-<li class="sos"><label><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#0b2a6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 52V34a25 25 0 0 1 50 0v18M25 54h70M60 2v5M24 14l7 6M96 14l-7 6"/></g></svg><span class="t"><input type="checkbox" class="pick" value="24/7 Emergency Electrical Repair"> 24/7 Emergency Electrical Repair</span><small>Call us any time, day or night.</small></label></li>
+<li class="sos"><label><svg viewBox="0 0 120 64" aria-hidden="true"><g fill="none" stroke="#0b2a6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M35 52V34a25 25 0 0 1 50 0v18M25 54h70M60 2v5M24 14l7 6M96 14l-7 6"/></g></svg><span class="t"><input type="checkbox" class="pick" value="Emergency Electrical Repair"> Emergency Electrical Repair</span><small>Available 8 AM to 2 PM (6 hours).</small></label></li>
 </ul><p style="margin-top:18px"><button type="button" class="btn wa" id="send">Send ticked problems on WhatsApp</button></p><p id="ps" role="status"></p></div></section>
 
 <section class="alt" id="book"><div class="w"><h2>Report a problem or book an electrician</h2>
@@ -78,7 +89,7 @@ footer a{color:var(--amber);font-weight:700}
 <label>Full address or location<textarea id="a" rows="2" required placeholder="House no., street, area, landmark"></textarea></label>
 <label>Type of problem<select id="t"><option value="">Choose one (or tick above)</option><option>House wiring / rewiring</option><option>Short circuit / fault</option><option>Fan, light or chandelier</option><option>MCB, board or earthing</option><option>Inverter or stabilizer</option><option>AC, geyser or appliance point</option><option>Emergency repair</option><option>Something else</option></select></label>
 <label>Describe the problem<textarea id="d" rows="3" placeholder="What is happening?"></textarea></label>
-<button class="btn wa"<label for="rate">Rate our service</label><select id="st" required>.<option value="" disabled selected>Choose stars</option>.<option value="1">1 star</option>.<option value="2">2 star</option><option value="3">3 star</option>.<option value="4">4 star</option>.<option value="5">5 star</option>.<textarea id="feedback" rows="3" placeholder="Write your review..."></textarea>.<button type="submit">Submit</button></form>
+<button class="btn wa">Send booking on WhatsApp</button>
 <p id="s" role="status"></p>
 </form></div></section>
 
@@ -90,17 +101,26 @@ footer a{color:var(--amber);font-weight:700}
 <li><span>✅</span>Safety guaranteed<small>Safe methods and proper materials.</small></li>
 </ul></div></section>
 
-<section class="alt" id="rate"><div class="w"><h2>Rate our service</h2>
-<form id="r"><label>Your rating<select id="st" required><option value="">Choose stars</option><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Okay</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select></label>
-<label>Comment<textarea id="c" rows="3"></textarea></label><button class="btn">Send rating on WhatsApp</button><p id="rs" role="status"></p></form></div></section>
-
+<section class="alt" id="rate"><div class="w"><h2>Write a review</h2>
+<form id="r">
+<div id="stars" role="group" aria-label="Star rating"></div>
+<b id="word" role="status">Tap a star to rate</b>
+<b id="q"></b><div class="chips" id="tags"></div>
+<label>Tell us about your experience<textarea id="c" rows="4" placeholder="Punctuality, knowledge, behaviour…"></textarea></label>
+<button type="button" class="chip" id="help">✨ Help me write</button>
+<button class="btn">Submit review</button>
+<small>To add a photo, attach it in the WhatsApp chat.</small>
+<p id="rs" role="status"></p></form><div id="mine" hidden></div></div></section>
 <footer id="contact"><div class="w">
 <h2 style="color:#fff">Contact us</h2>
 <p>Phone: <a href="tel:+916263945928">+91 62639 45928</a></p>
 <p>WhatsApp: <a href="https://wa.me/916263945928" target="_blank" rel="noopener">Chat with us</a></p>
-<p>Regular hours: every day, 8 AM to 9 PM<br>Emergency repair: 24/7</p>
+<p>Service hours: every day, 8 AM to 2 PM (6 hours)</p>
 <p style="margin-top:20px">© 2026 Dharmendra Electrician</p>
 </div></footer>
+
+
+
 
 <a class="float" href="https://wa.me/916263945928" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 3a9 9 0 0 0-7.8 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3z"/></svg></a>
 
@@ -124,10 +144,53 @@ $('f').onsubmit=function(e){
   if(!t.length){$('s').textContent='Choose or tick a problem first.';return}
   wa('New booking\nName: '+$('n').value+'\nMobile: '+$('m').value+'\nAddress: '+$('a').value+'\nProblem: '+t.join(', ')+'\nDetails: '+($('d').value||'-'),$('s'));
 };
+var rating=0,words=['Terrible 😞','Bad 🙁','Average 😐','Good 🙂','Excellent 😍'];
+var bad=['Late arrival','Expensive','Poor service','Unfinished job','Safety problem'];
+var good=['Value for money','No hidden cost','Fast worker','Reliable','Polite behaviour'];
+function chip(t){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=t;b.setAttribute('aria-pressed','false');b.onclick=function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')};return b}
+function picked(){return [].map.call(document.querySelectorAll('#tags [aria-pressed="true"]'),function(x){return x.textContent})}
+[1,2,3,4,5].forEach(function(n){
+  var b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',n+' star');
+  b.onclick=function(){
+    rating=n;$('word').textContent=words[n-1];
+    [].forEach.call($('stars').children,function(x,k){x.className=k<n?'on':''});
+    $('q').textContent=n<3?'What went wrong?':'What did you like and dislike?';
+    var list=n<3?bad:n==3?good.concat(bad):good;
+    $('tags').textContent='';list.forEach(function(t){$('tags').appendChild(chip(t))});
+  };
+  $('stars').appendChild(b);
+});
+$('help').onclick=function(){
+  if(!rating){$('rs').textContent='Tap a star first.';return}
+  var t=picked();
+  $('c').value='My experience with Dharmendra Electrician was '+words[rating-1].split(' ')[0].toLowerCase()+'.'+(t.length?' Points: '+t.join(', ').toLowerCase()+'.':'');
+};
 $('r').onsubmit=function(e){
   e.preventDefault();
-  wa('Rating: '+$('st').value+'/5\nComment: '+($('c').value||'-'),$('rs'));
+  if(!rating){$('rs').textContent='Tap a star first.';return}
+  var text='Review: '+rating+'/5 ('+words[rating-1]+')\nPoints: '+(picked().join(', ')||'-')+'\nComment: '+($('c').value||'-');
+  var m=$('mine'),t=document.createElement('p'),l=document.createElement('a'),n=document.createElement('p');
+  m.textContent='';m.hidden=false;
+  t.textContent=text.replace('Review: ','★'.repeat(rating)+' ');t.style.whiteSpace='pre-line';
+  n.textContent='Thank you! To deliver this review to Dharmendra Electrician, tap below and press send.';
+  l.className='btn wa';l.textContent='Send on WhatsApp';l.target='_blank';l.rel='noopener';
+  l.href='https://wa.me/916263945928?text='+encodeURIComponent(text);
+  m.className='ai';m.style.marginTop='18px';m.append(t,n,l);$('rs').textContent='';
 };
+var faq=[
+[/servic|kaam|work|offer|wiring|fan|light|inverter|geyser|mcb|repair|ठीक/i,'We do house wiring, fault repair, fan, light and chandelier fitting, MCB and earthing, inverter and stabilizer setup, and AC or geyser points.'],
+[/time|timing|hour|open|kab|samay|emergency|raat/i,'We are open every day from 8 AM to 2 PM (6 hours).'],
+[/price|charge|cost|rate|kitn|paisa|fees/i,'The charge depends on the work. Send us your problem and ask for an estimate before work starts.'],
+[/number|phone|call|contact|whatsapp/i,'Call or WhatsApp us on +91 62639 45928.'],
+[/book|bulana|visit/i,'Fill in the booking form below, or call +91 62639 45928.']];
+function answer(q){
+  var hit=faq.filter(function(f){return f[0].test(q)}).map(function(f){return f[1]});
+  $('ans').textContent='';
+  if(hit.length){$('ans').textContent=hit.join(' ');return}
+  wa('Question: '+q,$('ans'));
+}
+$('af').onsubmit=function(e){e.preventDefault();answer($('aq').value)};
+[].forEach.call($('sug').children,function(b){b.onclick=function(){$('aq').value=b.textContent;answer(b.textContent)}});
 </script>
 </body>
 </html>
